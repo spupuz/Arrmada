@@ -283,7 +283,10 @@ func (l *Ledger) ClearBackoff(ctx context.Context, event string) (int64, error) 
 	if !l.ok() || event == "" {
 		return 0, nil
 	}
-	res, err := l.db.ExecContext(ctx, `DELETE FROM subtitle_backoff WHERE ',' || clear_on || ',' LIKE ?`, "%,"+event+",%")
+	// Use parameter binding to avoid SQL injection. The pattern is built in Go,
+	// not concatenated into the SQL string.
+	pattern := "%," + event + ",%"
+	res, err := l.db.ExecContext(ctx, `DELETE FROM subtitle_backoff WHERE ',' || clear_on || ',' LIKE ?`, pattern)
 	if err != nil {
 		return 0, err
 	}
