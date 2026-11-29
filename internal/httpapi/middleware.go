@@ -61,6 +61,12 @@ func (a *api) securityHeaders(next http.Handler) http.Handler {
 		// popup reached plex.tv, so Sign in with Plex couldn't tell a closed window from
 		// one still open, nor close it when done.
 		h.Set("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
+		// Permissions-Policy: restrict powerful browser features the UI doesn't need.
+		h.Set("Permissions-Policy", "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()")
+		// Cross-Origin-Resource-Policy: prevent other origins from reading responses.
+		h.Set("Cross-Origin-Resource-Policy", "same-origin")
+		// Cross-Origin-Embedder-Policy: enable cross-origin isolation (with COOP).
+		h.Set("Cross-Origin-Embedder-Policy", "require-corp")
 		// HSTS only when the client actually reached us over HTTPS, so a plain-HTTP
 		// LAN setup isn't pinned to a scheme it doesn't serve.
 		if requestIsHTTPS(r) {
