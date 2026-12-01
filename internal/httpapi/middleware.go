@@ -61,11 +61,7 @@ func (a *api) securityHeaders(next http.Handler) http.Handler {
 		// popup reached plex.tv, so Sign in with Plex couldn't tell a closed window from
 		// one still open, nor close it when done.
 		h.Set("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
-<<<<<<< HEAD
 		h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), gyroscope=(), magnetometer=()")
-=======
-h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), gyroscope=(), magnetometer=()")
->>>>>>> 3625f0a0 (chore(sentinel): add Permissions-Policy security header)
 		// HSTS only when the client actually reached us over HTTPS, so a plain-HTTP
 		// LAN setup isn't pinned to a scheme it doesn't serve.
 		if requestIsHTTPS(r) {
